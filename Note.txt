@@ -1,0 +1,154 @@
+NODE JS
+Node is a powerful runtime environment build on Chrome's v8 Javascript Engine, widely used for building fast, scalable applications.
+Common uses
+-Building web servers
+-Creating real-time applications : Developing REST APIS and GraphQL APIS.
+-Running command-line tools
+-Powering microservices architecture
+Features
+-NPM (NODE PACKAGE MANAGER) : access to millions of open-source packages
+-Asynchronous Programming : Efficient handling of tasks without blocking
+
+Asynchronous Functions (Async Functions)
+Asynchronous functions allows your code to run without blocking the rest of the program while waiting for time-consuming tasks like:
+Fetching data from an API
+Reading files
+Timers (setTimeout)
+Database requests
+Instead of waiting, JavaScript continues executing other code.
+
+-Scalability : Handles large-scale applications with ease
+
+NODE INSTALLATION
+Initialize a project - npm init -y : this creates a package.json file to manage dependecies
+
+NODEJS MODULES
+A module is just a reuseable block of code that can be imported into other files
+Node Js uses the commonJS module system (require and module.exports) by default, though modern version also supports ES Modules ( import and export )
+Modules help keep code organized, maintainable, and reuseable.
+
+What is Nodemon?
+Nodemon is a development tool that automatically restarts your Node.js server whenever file changes are detected.
+Why Nodemon is Important
+Saves development time
+Improves productivity
+Eliminates manual server restarts
+
+TYPES OF NODE MODULES
+1. BUILT-IN MODULES
+2. THIRD PARTY MODULES
+3. DEVELOPER'S MODULES
+
+1. BUILT-IN MODULES
+These type of modules come bundled with NODE.JS. ---- NO INSTALLATION NEEDED.
+-FS : File System Operations (read/write files).
+-HTTP : Create web servers.
+-PATH : handles file paths.
+-OS : Operating System Operations ( CPU, MEMORY).
+
+2. THIRD PARTY MODULES
+These are modules installed via NPM
+examples express( JS Framework), Mongoose (MONGODB ORM), nodemon.
+
+i.What is Express?
+Express.js is a lightweight Node.js framework used to build:
+Web servers
+RESTful APIs
+Backend services
+
+ii.What is Mongoose?
+Mongoose is an ODM library for MongoDB that helps define schemas, validate data, and perform database operations.
+
+3.Developer's modules
+These are modules created by a developer in a project
+
+SERVER
+A Server is a software ( and sometimes hardware) that : 
+- Listens for requests from clients (like browsers/ apps)
+-Process those requests (e.g. data fetching)
+- Responds to the request with content (HTML/JSON/IMAGES etc)
+
+REQUEST                           Response
+Header                           JSON DATA
+Operation endpoint
+PARAM/BODY
+
+HOW THE WEB SERVERS WORK
+1. Client sends a request 
+2. Server receives the request
+- it checks the URL, METHOD (GET,POST,PATCH,PUT,DELETE) and Headers
+3. Server processes the request (e.g runs code, queries a database, fetches file)
+4. Server sends a response 
+5. Client displays the response (browser renders HTML or app consumes JSON DATA)
+
+Node Package Manager NPM
+is the default package manager for Node.js used to install, track, and manage package versions and dependencies.
+DOWNLOADING AND INSTALLING PACKAGES.
+-Initialize a project with
+ npm init (or npm init -y) to create a Package.json that records metadata and dependecies.
+-Install a package locally with
+ npm install packageName (this adds to node modules and updates package.json when using --save). 
+ For global tools use npm install -g packageName.
+- Install dev-only tools (build tools, linters, test runners) with 
+ npm install --save-dev packageName, so they are not included in production installs.
+TRACKING PACKAGES
+ Package.json is the canonical manifest listing your project's direct dependencies and scripts.
+ Package-lock.json locks exact resolved versions for reproducible installs across machines and CI.
+ Use npm ls to inspect the installed dependency tree and npm outdated to see which direct dependencies have newer releases.
+
+EXPRESS JS
+Is a minimal web framework you add via NPM and organize with ROUTES AND MIDDLEWARE.
+INSTALLING EXPRESS 
+- create a project ( npm init -y) then install Express with
+ npm install express to add it as a dependency and create the node modules entry and package.json record.
+- consider installing nodemon as a dev dependency with
+npm install --save-dev nodemon to auto-restart the server during development.
+
+EXPRESS ROUTING
+- Routing maps HTTP methods and URL paths to handler functions using
+app.METHOD(path, handler) e.g app.get("/users", getAllUsers) and can accept multiple handlers or middleware for a route.
+- Use app.use() to mount middleware or sub-routers; modularize routes with express.Router() to keep route logic organized and testable.
+MIDDLEWARE 
+are functions with signature (req,res,next) that can modify request/response, perform auth,logging, validation, or terminate the request by sending a response
+- Mount middleware globally with app.use() or per-route by passing it before the handler (e.g., app.post('/x', auth, validate, handler)).
+- Order Matters: Routes and middleware are evaluated in the order they are added; place general middleware (e.g body parsers) before route handlers and specific routes before catch-all handlers
+
+RESPONSES AND HTTP STATUS CODES
+Status code classes:
+1xx informational,
+2xx success,
+3xx redirection,
+4xx client errors,
+5xx server errors.
+- Choose codes that match semantics: 200 OK, 201 Created, 204 No Content, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 422 Unprocessable Entity, 500 Internal Server Error
+
+REQUEST METHODS (purpose and typical usage)
+- GET - Read a resource; must be safe and idempotent; responses include data and 200 or 404 if missing.
+- POST - Create a resource or trigger processing; not idempotent; responses include 201 created with location or 200 with result
+- DELETE -Remove a resource; idempotent (repeated deletes same effect); return 204 No content on Successs or 404 if not found.
+- PUT - Replace a resource entirely; idempotent; send the full resource representation and return 200 or 204 ( or 201 if created)
+- PATCH - Partial update of a resource; not necessarily idempotent (depends on patch semantics); return 200 or 204 and validate patch payloads carefully.
+
+MVC ARCHITECTURE
+MVC (Model-view-Controller) is a design pattern that separates concerns into three layers to make apps more maintainable, testable, and scalable.
+MODEL (data and business logic)
+View (Presentation)
+Controller (Request handling)
+
+MODEL 
+encapsulates data structures, validation and business rules typically implemented with ORMs (sequelize, Mongoose) or plain data-access modules.
+VIEW 
+renders UI or response formats (HTML templates like EJS/Pug or JSON for APIs).
+CONTROLLER
+receives HTTP requests, invokes Models, and returns Views or JSON responses.
+This separation reduces coupling and clarifies responsibilities.
+
+REQUEST LIFECYCLE (How Data flows)
+- Client sends HTTP Request - Router matches path and method -  Middleware (auth,parsers,validators) run - Controller calls Model/Service - Model interacts with database - Controller sends response (View/JSON).
+
+DATABASEs 
+fall into two broad families SQL and Multiple NoSQL types
+-Relational SQL: Data model are Tables and rows; Eg PostgreSQL, MySQL
+- NoSQL: Data model - JSON/BSON documents; Eg MongoDB, CouchDB
+etc
+MongoDB
